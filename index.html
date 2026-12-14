@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#003d2c">
+<title>Santa's Flying Gift | SUPERRICH THAILAND</title>
+<style>
+:root{--green:#003e2c;--green2:#075b40;--gold:#e5bd65;--cream:#fff6df}
+*{box-sizing:border-box}body{margin:0;background:#002e22;color:#fff;font-family:Arial,"Noto Sans Thai",sans-serif}
+.page{max-width:760px;margin:auto;min-height:100vh;padding:18px 14px 24px;background:radial-gradient(ellipse at 50% 15%,#0b694a 0,#00432f 48%,#002d21 100%);overflow:hidden;position:relative}
+.page:before,.page:after{content:"✦  ·  ✧   ·    ✦      ·  ✧";position:absolute;color:#f3d58b;opacity:.6;letter-spacing:18px;pointer-events:none;font-size:18px;top:12%;left:-20px;transform:rotate(-15deg)}
+.page:after{top:auto;bottom:20%;left:auto;right:-20px;transform:rotate(15deg)}
+.brand{text-align:center;letter-spacing:4px;font-weight:800;font-size:13px;color:#fff;display:flex;justify-content:center;align-items:center;gap:12px}
+.brandmark{width:36px;height:36px;border:3px solid #fff;border-radius:50%;display:grid;place-items:center;font:bold 25px Georgia}
+h1{text-align:center;font:italic 700 clamp(38px,8vw,66px)/.98 Georgia,serif;color:#f7d98b;text-shadow:0 3px 0 #875c19,0 7px 18px #0008;margin:17px 0 10px}
+.ribbon{margin:0 auto 12px;max-width:470px;text-align:center;background:linear-gradient(90deg,#bd8d36,#ffe5a1,#bd8d36);color:#06432f;font-weight:900;padding:9px 14px;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);font-size:clamp(13px,3vw,17px)}
+.intro{text-align:center;color:#fff4d8;font-size:14px;line-height:1.7;margin:10px auto 18px;max-width:540px}
+.gamebox{position:relative;max-width:590px;margin:0 auto;border:2px solid #d6b15d;border-radius:24px;overflow:hidden;box-shadow:0 0 30px #f5c85c30,0 16px 35px #00170f99;background:#082c40}
+canvas{width:100%;height:auto;display:block;touch-action:manipulation}
+.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}
+.pill{background:#002f25e8;border:1px solid #e4c16f;border-radius:12px;padding:7px 11px;font-size:12px;font-weight:800;color:#ffe7a5}
+.overlay,.prize{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:#002f25a8}
+.panel,.prizecard{max-width:310px;width:100%;padding:22px 18px;border:1px solid #f0ce79;border-radius:20px;background:linear-gradient(145deg,#fff9e9,#ead8ad);color:#06432f;box-shadow:0 12px 35px #0007}
+.big{font-size:55px}.panel h2,.prizecard h2{font:italic bold 29px Georgia,serif;margin:7px 0;color:#075238}.panel p,.prizecard p{font-size:13px;line-height:1.6;color:#355b47}
+button{border:0;cursor:pointer;font-weight:900;letter-spacing:1px}.goldbtn{border:2px solid #fff0b6;border-radius:40px;padding:13px 27px;color:#073d2d;background:linear-gradient(180deg,#ffe9a6,#d5a84e);box-shadow:0 4px 0 #8d6728;font-size:15px}
+.prize{display:none;background:#002f25d9}.prizecard .emoji{font-size:62px}.prizecard strong{display:block;font-size:19px;color:#075238;margin:6px 0 12px}
+.hint{text-align:center;font-size:13px;color:#f8e8bf;margin:13px 0 19px}
+.giftrow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px auto 18px}
+.giftrow span{border:1px solid #c69b4b;background:#06432f;border-radius:12px;padding:8px 12px;color:#ffe4a2;font-size:12px}
+.foot{text-align:center;color:#f4d17d;font:italic 20px Georgia,serif;margin:16px 0 5px}
+.foot small{display:block;font:12px Arial,sans-serif;color:#e5e9d9;margin-top:7px}
+@media(max-width:440px){.page{padding:14px 9px}.brand{font-size:11px}.brandmark{width:30px;height:30px}.intro{font-size:12px}.panel,.prizecard{padding:15px}.big{font-size:42px}}
+
+
+.admin-panel{display:none;position:relative;z-index:2;max-width:650px;margin:16px auto;padding:16px;border:1px solid #d6b15d;border-radius:16px;background:#fff8e8;color:#06432f}
+.admin-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.admin-panel h3{margin:0;font:bold 20px Georgia}
+.admin-panel p{font-size:12px;line-height:1.55;margin:5px 0 12px;color:#496452}
+.admin-close{background:transparent;color:#06432f;font-size:26px;padding:0 7px}
+.admin-tabs{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}
+.admin-tab{flex:1;min-width:105px;padding:10px 7px;border-radius:9px;background:#e9dfc8;color:#164b37;font-size:12px;letter-spacing:0}
+.admin-tab.active{background:#075238;color:#fff}
+.admin-page{display:none;padding:13px;border:1px solid #e2d2ad;border-radius:12px;background:#fffdf7}
+.admin-page.active{display:block}
+.admin-page h4{font-size:16px;margin:0 0 12px;color:#075238}
+.admin-page label{display:block;font-size:13px;font-weight:bold;margin:8px 0 5px}
+.admin-page select{width:100%;padding:12px;border:1px solid #c9a45b;border-radius:9px;background:#fff;color:#06432f;font-size:14px}
+.admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.admin-stat{background:#f3eddd;border-radius:10px;padding:11px 8px;min-width:0}
+.admin-stat small{display:block;font-size:10px;color:#657765}
+.admin-stat strong{display:block;font-size:13px;margin-top:5px;overflow-wrap:anywhere;color:#075238}
+.admin-note{background:#f3eddd;border-left:3px solid #c49a43;border-radius:6px;padding:10px;margin:12px 0;font-size:12px;line-height:1.5;color:#4a604f}
+.admin-current{font-size:12px;margin:12px 0;color:#536a58}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.admin-actions button,.admin-primary,.admin-secondary{padding:11px 14px;border-radius:22px;background:#075238;color:#fff;font-size:12px;letter-spacing:.4px}
+.admin-actions button.secondary,.admin-secondary{background:#e8d7ae;color:#06432f}
+.admin-primary{width:100%}
+.admin-setting-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e9dfc8;font-size:13px}
+.admin-green{color:#087447}
+.history-title{margin-top:18px!important}
+.admin-history{font-size:12px;line-height:1.6;max-height:140px;overflow:auto;color:#526653;background:#f6f0e2;padding:10px;border-radius:8px;white-space:pre-line}
+.admin-warning{font-size:11px!important;color:#916c2d!important;margin-top:12px!important}
+.admin-trigger{position:fixed;right:10px;bottom:10px;z-index:20;opacity:.10;background:#d6b15d;color:#073d2d;border-radius:50%;width:30px;height:30px;font-size:14px}
+@media(max-width:440px){.admin-panel{padding:10px}.admin-tabs{gap:4px}.admin-tab{font-size:10px}.admin-stats{grid-template-columns:1fr}.admin-stat{padding:8px}}
+</style></head>
+<body><main class="page">
+<h1>Santa's Flying Gift</h1>
+<div class="ribbon">CATCH THE GIFT • WIN GREAT PRIZES</div>
+<p class="intro">ร่วมสนุกกับเกมสุดพิเศษ ให้ซานต้าบินมอบของขวัญสุดเซอร์ไพรส์<br>รับความสุขและของรางวัลมากมาย ต้อนรับเทศกาลแห่งความสุข</p>
+<section class="gamebox">
+<canvas id="game" width="600" height="620" aria-label="Santa flying gift game"></canvas>
+<div class="hud"><span class="pill">🎁 GIFTS <b id="score">0</b></span><span class="pill">⏱ <b id="time">30</b>s</span></div>
+<div class="overlay" id="startLayer"><div class="panel"><div class="big">🎅🏻🛷</div><h2>Ready to Fly?</h2><p>ซานต้ากำลังบินมาแล้ว!<br>แตะกล่องของขวัญที่ตกลงมา<br>เพื่อเปิดรับรางวัลสุดพิเศษ</p><button class="goldbtn" id="start">START GAME</button></div></div>
+<div class="prize" id="prizeLayer"><div class="prizecard"><div class="emoji">🎁✨</div><h2>Congratulations!</h2><p>ของขวัญพิเศษที่คุณได้รับ</p><strong id="wonPrize">Special Gift</strong><p>ขอบคุณที่ร่วมเดินทางกับ SUPERRICH THAILAND</p><button class="goldbtn" id="again">PLAY AGAIN</button></div></div>
+</section>
+<div class="hint" id="hint">แตะกล่องของขวัญที่กำลังตกลงมาเพื่อเปิดกล่อง</div>
+<div class="giftrow"><span>✦ ลุ้นรับของขวัญสุดพิเศษ</span><span>✦ สนุกได้ใน 30 วินาที</span><span>✦ Merry Christmas 2027</span></div>
+
+
+<section class="admin-panel" id="adminPanel" aria-label="Admin console">
+  <div class="admin-top">
+    <div><h3>ADMIN CONTROL CENTER</h3><p>ระบบจัดการเกม Santa's Flying Gift</p></div>
+    <button type="button" class="admin-close" id="closeAdminBtn" aria-label="Close">×</button>
+  </div>
+  <nav class="admin-tabs" aria-label="Admin pages">
+    <button type="button" class="admin-tab active" data-page="overview">01 ภาพรวม</button>
+    <button type="button" class="admin-tab" data-page="prizes">02 จัดการรางวัล</button>
+    <button type="button" class="admin-tab" data-page="settings">03 ตั้งค่า / ประวัติ</button>
+  </nav>
+
+  <div class="admin-page active" id="admin-overview">
+    <h4>ภาพรวมกิจกรรม</h4>
+    <div class="admin-stats">
+      <div class="admin-stat"><small>สถานะรางวัล</small><strong id="overviewLock">UNLOCKED</strong></div>
+      <div class="admin-stat"><small>รางวัลที่กำหนด</small><strong id="overviewPrize">สุ่มอัตโนมัติ</strong></div>
+      <div class="admin-stat"><small>จำนวนรางวัลที่เปิดกล่อง</small><strong id="overviewCount">0</strong></div>
+    </div>
+    <div class="admin-note" id="overviewMessage">ระบบพร้อมใช้งาน ผู้เล่นสามารถเริ่มเกมได้ตามปกติ</div>
+    <button type="button" class="admin-primary" id="goPrizePage">ไปหน้าจัดการรางวัล</button>
+  </div>
+
+  <div class="admin-page" id="admin-prizes">
+    <h4>จัดการและ Lock รางวัล</h4>
+    <p>เลือกรางวัลที่ต้องการให้แสดงเมื่อผู้เล่นเปิดกล่องของขวัญ การ Lock รางวัลจะไม่ปิดกั้นการเล่นเกม</p>
+    <label for="prizeSelect">รางวัลที่ต้องการกำหนด</label>
+    <select id="prizeSelect">
+       <option>ถุงผ้า</option>
+       <option>ผ้าอเนกประสงค์</option>
+       <option>พวงกุญแจ</option>
+     </select>
+    <div class="admin-current">สถานะปัจจุบัน: <b id="adminStatus">UNLOCKED — สุ่มรางวัล</b></div>
+    <div class="admin-actions">
+      <button type="button" id="lockPrizeBtn">LOCK PRIZE</button>
+      <button type="button" class="secondary" id="unlockPrizeBtn">UNLOCK / RANDOM</button>
+    </div>
+    <div class="admin-note">เมื่อ Lock แล้ว ทุกกล่องที่เปิดในเกมจะแสดงรางวัลที่เลือกไว้ หาก Unlock ระบบจะสุ่มจากรายการรางวัล</div>
+  </div>
+
+  <div class="admin-page" id="admin-settings">
+    <h4>ตั้งค่าและประวัติการทำงาน</h4>
+    <div class="admin-setting-row"><span>เวลาเล่นต่อรอบ</span><b>30 วินาที</b></div>
+    <div class="admin-setting-row"><span>ระบบเล่นเกม</span><b class="admin-green">เปิดใช้งาน</b></div>
+    <div class="admin-setting-row"><span>การกำหนดรางวัล</span><b id="settingsLockState">สุ่มอัตโนมัติ</b></div>
+    <h4 class="history-title">ประวัติการจัดการรางวัล</h4>
+    <div id="adminHistory" class="admin-history">ยังไม่มีประวัติการเปลี่ยนแปลง</div>
+    <button type="button" class="admin-secondary" id="clearHistoryBtn">ล้างประวัติในเครื่องนี้</button>
+    <p class="admin-warning">หมายเหตุ: เวอร์ชันนี้เก็บการตั้งค่าและประวัติไว้ในเบราว์เซอร์เครื่องนี้ (Local Storage) ยังไม่ใช่ฐานข้อมูลส่วนกลาง</p>
+  </div>
+</section>
+<button type="button" class="admin-trigger" id="adminTrigger" title="Admin">⚙</button>
+
+<button type="button" class="admin-trigger" id="adminTrigger" title="Admin">⚙</button>
+
+<div class="foot">Merry Christmas &amp; Happy New Year 2027<small>Your Journey, Our Happiness</small></div>
+</main>
+<script>
+(()=>{const $=id=>document.getElementById(id),cv=$('game'),c=cv.getContext('2d'),W=600,H=620;
+let active=false,clock=0,spawn=0,items=[],particles=[],raf=0,last=0,time=30,score=0,lockedPrize=null;
+const stars=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,r:.5+Math.random()*2,p:Math.random()*7}));
+const prizeIcons={'ถุงผ้า':'🛍️','ผ้าอเนกประสงค์':'🧣','พวงกุญแจ':'🔑'};
+function getPrize(){try{const data=JSON.parse(localStorage.getItem('sfl_prize_lock')||'null');return data&&data.locked?data.prize:null}catch(e){return null}}
+function randomPrize(){const names=Object.keys(prizeIcons);return names[Math.floor(Math.random()*names.length)]}
+function updateAdminStatus(){const p=getPrize();$('adminStatus').textContent=p?'สถานะ: LOCKED — '+p:'สถานะ: UNLOCKED — สุ่มรางวัลจากรายการ';}
+
+function paint(){
+ const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#042e49');g.addColorStop(.55,'#0c5271');g.addColorStop(1,'#092f3c');c.fillStyle=g;c.fillRect(0,0,W,H);
+ stars.forEach(s=>{c.globalAlpha=.35+.55*Math.abs(Math.sin(s.p+clock*.025));c.fillStyle='#fff2c6';c.beginPath();c.arc(s.x,s.y,s.r,0,7);c.fill()});c.globalAlpha=1;
+ c.fillStyle='#f7e7b6';c.beginPath();c.arc(485,115,40,0,7);c.fill();
+ // snowy village silhouette
+ c.fillStyle='#123d42';for(let i=0;i<8;i++){let x=i*82-10,h=90+(i%3)*27;c.fillRect(x,H-90-h,65,h);c.beginPath();c.moveTo(x-5,H-90-h);c.lineTo(x+32,H-130-h);c.lineTo(x+70,H-90-h);c.fill()}
+ c.fillStyle='#f7f3e6';c.fillRect(0,H-90,W,90);
+ // Christmas trees
+ for(let i=0;i<6;i++){let x=25+i*110;c.fillStyle='#075238';c.beginPath();c.moveTo(x,H-92);c.lineTo(x+28,H-190);c.lineTo(x+56,H-92);c.fill();c.fillStyle='#d6b15d';c.beginPath();c.arc(x+28,H-178,5,0,7);c.fill()}
+ const sx=85+430*(.5+.5*Math.sin(clock*.016)),sy=150+Math.sin(clock*.04)*12;
+ c.save();c.translate(sx,sy);c.shadowColor='#ffd56d';c.shadowBlur=18;c.font='62px "Apple Color Emoji","Segoe UI Emoji",sans-serif';c.textAlign='center';c.fillText('🎅🏻',0,0);c.font='57px "Apple Color Emoji","Segoe UI Emoji",sans-serif';c.fillText('🛷',10,48);c.restore();
+ items.forEach(gift=>{c.save();c.translate(gift.x,gift.y);c.rotate(gift.rot);c.shadowColor='#f9d36d';c.shadowBlur=10;c.fillStyle=gift.color;c.fillRect(-22,-20,44,40);c.shadowBlur=0;c.fillStyle='#f3d17b';c.fillRect(-5,-20,10,40);c.fillRect(-22,-4,44,8);c.strokeStyle='#f3d17b';c.lineWidth=4;c.beginPath();c.ellipse(-9,-25,9,5,-.5,0,7);c.ellipse(9,-25,9,5,.5,0,7);c.stroke();c.restore()});
+ particles.forEach(p=>{c.globalAlpha=Math.max(0,p.life/35);c.fillStyle=p.color;c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill()});c.globalAlpha=1;
+}
+function addGift(){let sx=85+430*(.5+.5*Math.sin(clock*.016));items.push({x:sx+(Math.random()*90-45),y:210,vx:Math.random()*1.5-.75,vy:2.2+Math.random(),rot:Math.random()*.3-.15,color:['#087447','#bd3037','#c49a43'][Math.floor(Math.random()*3)]})}
+function burst(x,y){for(let i=0;i<30;i++)particles.push({x,y,vx:Math.random()*8-4,vy:-Math.random()*7-1,life:35,r:2+Math.random()*4,color:['#f5d57d','#fff','#0b704d'][i%3]})}
+function frame(now){if(!active)return;let dt=Math.min((now-last)/16.67,2);last=now;clock+=dt;spawn+=dt;if(spawn>58){spawn=0;addGift()}items.forEach(g=>{g.x+=g.vx*dt;g.y+=g.vy*dt;g.rot+=.015*dt});items=items.filter(g=>g.y<H-70);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.life--});particles=particles.filter(p=>p.life>0);time-=dt/60;$('time').textContent=Math.max(0,Math.ceil(time));paint();if(time<=0){active=false;$('hint').textContent='หมดเวลาแล้ว ขอบคุณที่ร่วมสนุก!';$('startLayer').style.display='flex';$('startLayer').querySelector('h2').textContent='Flight Complete!';$('startLayer').querySelector('p').textContent='ขอบคุณที่ร่วมสนุกกับ SUPERRICH THAILAND';$('start').textContent='PLAY AGAIN';return}raf=requestAnimationFrame(frame)}
+function start(){lockedPrize=getPrize();active=true;clock=0;spawn=0;time=30;score=0;items=[];particles=[];$('score').textContent='0';$('time').textContent='30';$('startLayer').style.display='none';$('prizeLayer').style.display='none';$('hint').textContent='แตะกล่องของขวัญที่กำลังตกลงมาเพื่อเปิด';last=performance.now();raf=requestAnimationFrame(frame)}
+cv.addEventListener('pointerdown',e=>{if(!active)return;let r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;let i=items.findIndex(g=>Math.abs(g.x-x)<38&&Math.abs(g.y-y)<38);if(i<0)return;let gift=items[i];active=false;cancelAnimationFrame(raf);score++;$('score').textContent=score;burst(gift.x,gift.y);paint();let prize=getPrize()||randomPrize();$('wonPrize').textContent=(prizeIcons[prize]||'🎁')+' '+prize;$('prizeLayer').style.display='flex';$('hint').textContent='คุณได้รับของขวัญจาก SUPERRICH THAILAND';});
+$('start').addEventListener('click',start);$('again').addEventListener('click',()=>{$('prizeLayer').style.display='none';$('startLayer').style.display='flex';$('startLayer').querySelector('h2').textContent='Ready to Fly?';$('startLayer').querySelector('p').innerHTML='ซานต้ากำลังบินมาแล้ว!<br>แตะกล่องของขวัญที่ตกลงมา<br>เพื่อเปิดรับรางวัลสุดพิเศษ';$('start').textContent='START GAME';paint()});
+// Three-page admin console. Ctrl+Shift+L opens the admin panel.
+const adminPanel=$('adminPanel');
+const historyKey='sfl_admin_history';
+function readHistory(){try{return JSON.parse(localStorage.getItem(historyKey)||'[]')}catch(e){return []}}
+function logAdmin(action){const rows=readHistory();rows.unshift({action,at:new Date().toLocaleString('th-TH')});localStorage.setItem(historyKey,JSON.stringify(rows.slice(0,30)));renderHistory();}
+function renderHistory(){const rows=readHistory();$('adminHistory').textContent=rows.length?rows.map(x=>'• '+x.at+' — '+x.action).join('\\n'):'ยังไม่มีประวัติการเปลี่ยนแปลง';}
+function updateAdminStatus(){
+ const p=getPrize(),locked=!!p;
+ $('adminStatus').textContent=locked?'LOCKED — '+p:'UNLOCKED — สุ่มรางวัล';
+ $('overviewLock').textContent=locked?'LOCKED':'UNLOCKED';
+ $('overviewPrize').textContent=p||'สุ่มอัตโนมัติ';
+ $('overviewMessage').textContent=locked?'กำลังล็อกรางวัล '+p+' • เกมยังเปิดให้เล่นตามปกติ':'ระบบพร้อมใช้งาน • เกมสุ่มรางวัลอัตโนมัติและเปิดให้เล่นตามปกติ';
+ $('settingsLockState').textContent=locked?'LOCKED: '+p:'สุ่มอัตโนมัติ';
+ renderHistory();
+}
+function showAdminPage(name){
+ document.querySelectorAll('#adminPanel .admin-page').forEach(x=>x.classList.toggle('active',x.id==='admin-'+name));
+ document.querySelectorAll('#adminPanel .admin-tab').forEach(x=>x.classList.toggle('active',x.dataset.page===name));
+}
+function toggleAdmin(){adminPanel.style.display=adminPanel.style.display==='block'?'none':'block';updateAdminStatus();}
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='l'){e.preventDefault();toggleAdmin();}});
+$('adminTrigger').addEventListener('click',toggleAdmin);
+document.querySelectorAll('#adminPanel .admin-tab').forEach(b=>b.addEventListener('click',()=>showAdminPage(b.dataset.page)));
+$('goPrizePage').addEventListener('click',()=>showAdminPage('prizes'));
+$('lockPrizeBtn').addEventListener('click',()=>{
+ const prize=$('prizeSelect').value;
+ localStorage.setItem('sfl_prize_lock',JSON.stringify({locked:true,prize}));
+ lockedPrize=prize;logAdmin('ล็อกรางวัล: '+prize);updateAdminStatus();
+});
+$('unlockPrizeBtn').addEventListener('click',()=>{
+ localStorage.setItem('sfl_prize_lock',JSON.stringify({locked:false,prize:null}));
+ lockedPrize=null;logAdmin('ปลดล็อก — กลับไปสุ่มรางวัล');updateAdminStatus();
+});
+$('closeAdminBtn').addEventListener('click',()=>{adminPanel.style.display='none';});
+$('clearHistoryBtn').addEventListener('click',()=>{localStorage.removeItem(historyKey);renderHistory();});
+updateAdminStatus();paint();
+})();
+</script></body></html>
